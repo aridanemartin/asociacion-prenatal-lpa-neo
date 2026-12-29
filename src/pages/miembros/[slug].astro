@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getMiembros, iniciales, imageUrl } from '../../lib/content';
+import EnlacesRedes from '../../components/EnlacesRedes.astro';
+import { enlacesRedes } from '../../lib/redes';
+import type { Miembro } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const miembros = await getMiembros();
+  return miembros.map((miembro) => ({ params: { slug: miembro.slug }, props: { miembro } }));
+}
+
+const { miembro } = Astro.props as { miembro: Miembro };
+
+// Una línea en blanco en el panel separa los párrafos de la biografía.
+const parrafos = (miembro.bio ?? '')
+  .split(/\n\s*\n/)
+  .map((parrafo) => parrafo.trim())
+  .filter(Boolean);
+
+const perfiles = enlacesRedes(miembro);
+
+const conContacto = Boolean(miembro.email || perfiles.length);
+const descripcion = miembro.resumen ?? [miembro.nombre, miembro.cargo].filter(Boolean).join(', ');
+---
+<Base title={miembro.nombre} description={descripcion}>
+  <div class="member-page-head">
+    <div class="container">
+      <a class="back-link" href="/miembros">Todos los miembros</a>
+      <div class="member-hero">
+        {miembro.foto ? (
+          <img src={imageUrl(miembro.foto, 480)} alt={miembro.foto.alt} width="480" height="480" />
+        ) : (
+          <span class="member-avatar" aria-hidden="true">{iniciales(miembro.nombre)}</span>
+        )}
+        <div>
+          <h1>{miembro.nombre}</h1>
+          {miembro.cargo && <p class="member-role">{miembro.cargo}</p>}
+          {miembro.grupo && <span class="pill">{miembro.grupo}</span>}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class={`container member-page${conContacto ? '' : ' member-page-single'}`}>
+    <article class="prose">
+      <h2>Biografía</h2>
+      {parrafos.length > 0 ? (
+        parrafos.map((parrafo) => <p>{parrafo}</p>)
+      ) : (
+        <p>Pronto publicaremos más información sobre {miembro.nombre}.</p>
+      )}
+    </article>
+
+    {conContacto && (
+      <aside class="course-side member-side" aria-labelledby="contacto-miembro">
+        <h2 id="contacto-miembro">{miembro.email ? 'Contacto' : 'Perfiles profesionales'}</h2>
+        {miembro.email && (
+          <p>
+            <a href={`mailto:${miembro.email}`}>{miembro.email}</a>
+          </p>
+        )}
+        <EnlacesRedes enlaces={perfiles} etiqueta={`Perfiles de ${miembro.nombre}`} />
+      </aside>
+    )}
+  </div>
+</Base>

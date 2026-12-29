@@ -1,16 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { getMiembros, imageUrl } from '../lib/content';
+import MiembroCard from '../components/MiembroCard.astro';
+import { getMiembros } from '../lib/content';
 
 const miembros = await getMiembros();
-const iniciales = (nombre: string) =>
-  nombre
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte[0]?.toUpperCase() ?? '')
-    .join('');
 ---
 <Base title="Miembros" description="Las personas que forman parte de la Asociación Prenatal: junta directiva, equipo técnico y voluntariado.">
   <PageHead
@@ -22,19 +16,8 @@ const iniciales = (nombre: string) =>
       <div class="cards-block">
         <ul class="member-grid">
           {miembros.map((miembro) => (
-            <li class="member-card">
-              {miembro.foto ? (
-                <img src={imageUrl(miembro.foto, 320)} alt={miembro.foto.alt} loading="lazy" width="320" height="320" />
-              ) : (
-                <span class="member-avatar" aria-hidden="true">{iniciales(miembro.nombre)}</span>
-              )}
-              <div>
-                <h2>{miembro.nombre}</h2>
-                {miembro.cargo && <p class="member-role">{miembro.cargo}</p>}
-                {miembro.grupo && <span class="pill">{miembro.grupo}</span>}
-                {miembro.bio && <p>{miembro.bio}</p>}
-                {miembro.email && <a href={`mailto:${miembro.email}`}>{miembro.email}</a>}
-              </div>
+            <li>
+              <MiembroCard miembro={miembro} />
             </li>
           ))}
         </ul>

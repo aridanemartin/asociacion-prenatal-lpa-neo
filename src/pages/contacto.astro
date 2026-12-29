@@ -2,16 +2,15 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { getContact, splitLines } from '../lib/content';
+import EnlacesRedes from '../components/EnlacesRedes.astro';
 import { site } from '../data/site';
+import { enlacesRedes } from '../lib/redes';
 
 const contacto = await getContact();
 const email = contacto?.email ?? site.email;
 const telefono = contacto?.telefono;
 const horario = splitLines(contacto?.horario);
-const redes = [
-  contacto?.instagram && { href: contacto.instagram, label: 'Instagram' },
-  contacto?.facebook && { href: contacto.facebook, label: 'Facebook' },
-].filter((red): red is { href: string; label: string } => Boolean(red));
+const redes = enlacesRedes(contacto);
 ---
 <Base title="Contacto" description="Cómo contactar con la Asociación Prenatal: correo, teléfono, sede y redes sociales.">
   <PageHead title="Contacto" intro="Escríbenos, pásate por la sede o síguenos en redes. Estamos para acompañarte." />
@@ -50,15 +49,7 @@ const redes = [
       {redes.length > 0 && (
         <div class="contact-card">
           <h2>Síguenos</h2>
-          <ul class="contact-list">
-            {redes.map((red) => (
-              <li>
-                <a href={red.href} target="_blank" rel="noopener noreferrer">
-                  {red.label}<span class="sr-only"> (se abre en una pestaña nueva)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <EnlacesRedes enlaces={redes} etiqueta="Redes sociales de la asociación" />
         </div>
       )}
     </div>

@@ -4,7 +4,7 @@ export const site = {
   description:
     'Asociación prenatal: talleres, acompañamiento y actividades para familias durante el embarazo, el parto y los primeros años de crianza.',
   // Buzón que recibe los mensajes de las familias (se muestra en /contacto).
-  email: 'info@asociacionprenatal.org',
+  email: 'gruporcpneonatallaspalmas@gmail.com',
 };
 
 export const developer = { name: 'Aridane Martín', url: 'https://www.aridanemartin.dev' };

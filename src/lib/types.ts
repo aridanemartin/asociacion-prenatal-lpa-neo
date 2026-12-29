@@ -68,10 +68,18 @@ export type Curso = {
 export type Miembro = {
   id: string;
   nombre: string;
+  /** Dirección de su página: /miembros/<slug>. */
+  slug: string;
   cargo?: string;
   grupo?: string;
+  /** Frase para la tarjeta (la del panel o el comienzo de la biografía). */
+  resumen?: string;
   bio?: string;
   email?: string;
+  doctoralia?: string;
+  linkedin?: string;
+  instagram?: string;
+  twitter?: string;
   foto?: Foto;
   orden?: number;
 };
@@ -81,6 +89,9 @@ export type Contacto = {
   telefono?: string;
   direccion?: string;
   horario?: string;
+  doctoralia?: string;
+  linkedin?: string;
   instagram?: string;
+  twitter?: string;
   facebook?: string;
 };

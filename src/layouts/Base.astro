@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import EnlacesRedes from '../components/EnlacesRedes.astro';
+import { enlacesRedes } from '../lib/redes';
 import { site, developer } from '../data/site';
 import { getPages, getContact } from '../lib/content';
 
@@ -24,6 +27,7 @@ const nav = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 const year = new Date().getFullYear();
+const redes = enlacesRedes(contacto);
 ---
 <!doctype html>
 <html lang="es">
@@ -32,7 +36,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#2f6b5f" />
+    <meta name="theme-color" content="#0f596b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,14 +64,8 @@ const year = new Date().getFullYear();
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="container header-row">
-        <a class="brand" href="/">
-          <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
-            <path
-              d="M16 28S4 20.4 4 12.6C4 8.4 7.1 5.5 10.7 5.5c2.2 0 4.2 1.1 5.3 2.8 1.1-1.7 3.1-2.8 5.3-2.8C24.9 5.5 28 8.4 28 12.6 28 20.4 16 28 16 28Z"
-              fill="currentColor"
-            />
-          </svg>
-          <span class="brand-text">{site.name}</span>
+        <a class="brand" href="/" aria-label="Lpa-Neo · Sociedad de Reanimación Neonatal, ir al inicio">
+          <Logo />
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" hidden>
           <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -106,16 +104,7 @@ const year = new Date().getFullYear();
         </div>
         <div class="footer-links">
           <a href={`mailto:${contacto?.email ?? site.email}`}>{contacto?.email ?? site.email}</a>
-          {contacto?.instagram && (
-            <a href={contacto.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
-          )}
-          {contacto?.facebook && (
-            <a href={contacto.facebook} target="_blank" rel="noopener noreferrer">
-              Facebook<span class="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
-          )}
+          <EnlacesRedes enlaces={redes} variante="iconos" etiqueta="Redes sociales" />
         </div>
       </div>
       <p class="credit">

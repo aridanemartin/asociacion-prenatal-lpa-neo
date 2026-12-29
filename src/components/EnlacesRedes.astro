@@ -1,0 +1,26 @@
+---
+import IconoRed from './IconoRed.astro';
+import type { EnlaceRed } from '../lib/redes';
+
+// Lista de enlaces a redes con su icono.
+// - «botones»: botones redondeados con icono y nombre (fichas de miembros, contacto).
+// - «iconos»: solo iconos redondos; el nombre queda para lectores de pantalla (pie de página).
+const { enlaces, variante = 'botones', etiqueta } = Astro.props as {
+  enlaces: EnlaceRed[];
+  variante?: 'botones' | 'iconos';
+  etiqueta?: string;
+};
+---
+{enlaces.length > 0 && (
+  <ul class={`redes redes-${variante}`} aria-label={etiqueta}>
+    {enlaces.map((enlace) => (
+      <li>
+        <a href={enlace.href} target="_blank" rel="noopener noreferrer" title={variante === 'iconos' ? enlace.label : undefined}>
+          <IconoRed red={enlace.red} size={variante === 'iconos' ? 20 : 18} />
+          <span class={variante === 'iconos' ? 'sr-only' : undefined}>{enlace.label}</span>
+          <span class="sr-only"> (se abre en una pestaña nueva)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

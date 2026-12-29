@@ -1,0 +1,15 @@
+---
+import { ICONOS, type Red } from '../lib/redes';
+
+// Icono de una red social o perfil profesional. Es decorativo: el nombre de la
+// red va siempre en el texto del enlace.
+const { red, size = 18 } = Astro.props as { red: Red; size?: number };
+const icono = ICONOS[red];
+---
+<svg class="icono-red" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+  {icono.trazo ? (
+    <path d={icono.path} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  ) : (
+    <path d={icono.path} fill="currentColor" fill-rule="evenodd" />
+  )}
+</svg>

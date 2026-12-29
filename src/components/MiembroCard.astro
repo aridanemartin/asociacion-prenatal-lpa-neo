@@ -1,0 +1,24 @@
+---
+import { iniciales, imageUrl } from '../lib/content';
+import type { Miembro } from '../lib/types';
+
+// Tarjeta de un miembro en la lista: toda la tarjeta lleva a su página.
+const { miembro } = Astro.props as { miembro: Miembro };
+const enlace = `/miembros/${miembro.slug}`;
+---
+<article class="member-card">
+  {miembro.foto ? (
+    <img src={imageUrl(miembro.foto, 320)} alt="" loading="lazy" width="320" height="320" />
+  ) : (
+    <span class="member-avatar" aria-hidden="true">{iniciales(miembro.nombre)}</span>
+  )}
+  <div class="member-card-body">
+    <h2>
+      <a class="member-card-link" href={enlace}>{miembro.nombre}</a>
+    </h2>
+    {miembro.cargo && <p class="member-role">{miembro.cargo}</p>}
+    {miembro.grupo && <span class="pill">{miembro.grupo}</span>}
+    {miembro.resumen && <p class="member-summary">{miembro.resumen}</p>}
+    <span class="link-more" aria-hidden="true">Ver perfil</span>
+  </div>
+</article>

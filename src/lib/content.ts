@@ -126,24 +126,62 @@ export async function getCurso(slug: string): Promise<Curso | null> {
 }
 
 const MIEMBRO = `{
-  "id": _id, nombre, cargo, grupo, bio, email, orden,
+  "id": _id, "slug": slug.current, nombre, cargo, grupo, resumen, bio, email, doctoralia, linkedin, instagram, twitter, orden,
   "foto": select(defined(foto.imagen.asset) => foto${PHOTO})
 }`;
 
+type MiembroSanity = Omit<Miembro, 'slug' | 'resumen' | 'foto'> & {
+  slug?: string | null;
+  resumen?: string | null;
+  foto?: Foto | null;
+};
+
+/** Dirección a partir del nombre, para fichas a las que aún no se les generó una. */
+const slugify = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+/** Resumen de la tarjeta: el escrito en el panel o, si falta, el comienzo de la biografía. */
+const resumir = (bio?: string, max = 160) => {
+  const texto = (bio ?? '').replace(/\s+/g, ' ').trim();
+  if (!texto) return undefined;
+  const frase = texto.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? texto;
+  if (frase.length <= max) return frase;
+  return `${frase.slice(0, max).replace(/\s+\S*$/, '')}…`;
+};
+
 export async function getMiembros(): Promise<Miembro[]> {
-  const miembros = await fetchSanity<Miembro[]>(
+  const miembros = await fetchSanity<MiembroSanity[]>(
     'los miembros de la asociación',
     `*[_type == "miembro"] | order(coalesce(orden, 9999) asc, nombre asc) ${MIEMBRO}`,
   );
 
-  return miembros.map((miembro) => ({ ...miembro, foto: miembro.foto ?? undefined }));
+  return miembros.map(({ slug, resumen, foto, ...miembro }) => ({
+    ...miembro,
+    slug: slug || slugify(miembro.nombre),
+    resumen: resumen?.trim() || resumir(miembro.bio),
+    foto: foto ?? undefined,
+  }));
 }
 
 export const getContact = () =>
   fetchSanity<Contacto | null>(
     'los datos de contacto',
-    `*[_id == "contacto"][0]{ email, telefono, direccion, horario, instagram, facebook }`,
+    `*[_id == "contacto"][0]{ email, telefono, direccion, horario, doctoralia, linkedin, instagram, twitter, facebook }`,
   );
 
 /** Mantiene los saltos de línea (se usa en los horarios). */
+/** Iniciales para el círculo de los miembros sin foto. */
+export const iniciales = (nombre: string) =>
+  nombre
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0]?.toUpperCase() ?? '')
+    .join('');
+
 export const splitLines = (text?: string) => (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean);

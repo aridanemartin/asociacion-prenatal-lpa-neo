@@ -10,7 +10,7 @@ export const contacto = defineType({
       name: 'email',
       title: 'Correo electrónico',
       type: 'string',
-      description: 'El correo al que quieren que les escriban las familias. Por ejemplo: info@asociacionprenatal.org',
+      description: 'El correo al que quieren que les escriban las familias. Por ejemplo: gruporcpneonatallaspalmas@gmail.com',
       validation: (r) => r.required().email().error('Escriba un correo electrónico válido.'),
     }),
     defineField({
@@ -33,10 +33,31 @@ export const contacto = defineType({
       description: 'Escriba los días y las horas, uno por línea. Por ejemplo: «Martes de 17:00 a 19:00».',
     }),
     defineField({
+      name: 'doctoralia',
+      title: 'Doctoralia (opcional)',
+      type: 'url',
+      description: 'Dirección completa, empezando por https://. Por ejemplo: https://www.doctoralia.es/clinicas/nombre',
+      validation: (r) => r.uri({scheme: ['http', 'https']}).error('La dirección debe empezar por https://'),
+    }),
+    defineField({
+      name: 'linkedin',
+      title: 'LinkedIn (opcional)',
+      type: 'url',
+      description: 'Dirección completa, empezando por https://. Por ejemplo: https://www.linkedin.com/company/nombre',
+      validation: (r) => r.uri({scheme: ['http', 'https']}).error('La dirección debe empezar por https://'),
+    }),
+    defineField({
       name: 'instagram',
       title: 'Instagram (opcional)',
       type: 'url',
-      description: 'Dirección completa del perfil, empezando por https://.',
+      description: 'Dirección completa del perfil, empezando por https://. Por ejemplo: https://www.instagram.com/nombre',
+      validation: (r) => r.uri({scheme: ['http', 'https']}).error('La dirección debe empezar por https://'),
+    }),
+    defineField({
+      name: 'twitter',
+      title: 'X / Twitter (opcional)',
+      type: 'url',
+      description: 'Dirección completa, empezando por https://. Por ejemplo: https://x.com/nombre',
       validation: (r) => r.uri({scheme: ['http', 'https']}).error('La dirección debe empezar por https://'),
     }),
     defineField({

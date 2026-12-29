@@ -2,21 +2,13 @@
 import Base from '../layouts/Base.astro';
 import NovedadCard from '../components/NovedadCard.astro';
 import CursoCard from '../components/CursoCard.astro';
-import { getNews, getPages, getCursos, getMiembros, imageUrl } from '../lib/content';
+import { getNews, getPages, getCursos, getMiembros, iniciales, imageUrl } from '../lib/content';
 import { home } from '../data/site';
 
 const noticias = (await getNews()).slice(0, 6);
 const paginas = await getPages();
 const cursos = (await getCursos()).filter((curso) => curso.destacado !== false).slice(0, 3);
 const miembros = (await getMiembros()).slice(0, 4);
-
-const iniciales = (nombre: string) =>
-  nombre
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte[0]?.toUpperCase() ?? '')
-    .join('');
 ---
 <Base>
   <section class="hero">
@@ -82,19 +74,21 @@ const iniciales = (nombre: string) =>
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Las personas de la asociación</h2>
+          <h2>Quienes somos</h2>
           <a class="link-more" href="/miembros">Conocer a los miembros</a>
         </div>
         <ul class="member-mini-grid">
           {miembros.map((miembro) => (
             <li class="member-mini">
-              {miembro.foto ? (
-                <img src={imageUrl(miembro.foto, 200)} alt={miembro.foto.alt} loading="lazy" width="200" height="200" />
-              ) : (
-                <span class="member-initials" aria-hidden="true">{iniciales(miembro.nombre)}</span>
-              )}
-              <span class="member-mini-name">{miembro.nombre}</span>
-              {miembro.cargo && <span class="member-mini-role">{miembro.cargo}</span>}
+              <a href={`/miembros/${miembro.slug}`}>
+                {miembro.foto ? (
+                  <img src={imageUrl(miembro.foto, 200)} alt="" loading="lazy" width="200" height="200" />
+                ) : (
+                  <span class="member-initials" aria-hidden="true">{iniciales(miembro.nombre)}</span>
+                )}
+                <span class="member-mini-name">{miembro.nombre}</span>
+                {miembro.cargo && <span class="member-mini-role">{miembro.cargo}</span>}
+              </a>
             </li>
           ))}
         </ul>
