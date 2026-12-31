@@ -2,9 +2,9 @@ import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import { projectId, dataset } from '../../sanity/env';
 import { cursosEjemplo } from '../data/cursos-ejemplo';
-import type { Contacto, Curso, Foto, Miembro, Novedad, Pagina } from './types';
+import type { Contacto, Curso, Foto, Miembro, Pagina } from './types';
 
-export type { Bloque, BloqueFoto, BloqueTexto, Contacto, Curso, Foto, Miembro, Novedad, Pagina } from './types';
+export type { Bloque, BloqueFoto, BloqueTexto, Contacto, Curso, Foto, Miembro, Pagina } from './types';
 
 // Todo el contenido se lee del panel de Sanity (en /admin) al compilar la web.
 const client = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
@@ -43,18 +43,6 @@ const BODY = `cuerpo[]{
 /** Redimensiona la foto en el CDN de Sanity y la sirve en un formato moderno. */
 export const imageUrl = (foto: Foto, width = 1200) =>
   foto.url.includes('cdn.sanity.io') ? `${foto.url}?w=${width}&auto=format` : foto.url;
-
-export async function getNews(): Promise<Novedad[]> {
-  const news = await fetchSanity<Novedad[]>(
-    'las noticias, eventos y convocatorias',
-    `*[_type == "novedad" && !(_id in path("drafts.**"))] | order(fecha desc) {
-      "id": _id, etiqueta, titulo, fecha, resumen, enlace,
-      "foto": select(defined(foto.imagen.asset) => foto${PHOTO})
-    }`,
-  );
-
-  return news.map((item) => ({ ...item, foto: item.foto ?? undefined, enlace: item.enlace ?? undefined }));
-}
 
 const PAGE = `{
   "id": _id, "slug": slug.current, titulo, resumen,

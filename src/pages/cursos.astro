@@ -6,10 +6,10 @@ import { getCursos } from '../lib/content';
 
 const cursos = await getCursos();
 ---
-<Base title="Cursos" description="Cursos y formaciones de la Asociación Prenatal para familias y profesionales de la salud.">
+<Base title="Cursos" description="Cursos y formaciones de Lpa-Neo en reanimación y estabilización neonatal para profesionales sanitarios.">
   <PageHead
     title="Cursos y formaciones"
-    intro="Formaciones actualizadas, prácticas y cercanas para familias y profesionales que acompañan el embarazo, el parto y el recién nacido."
+    intro="Formaciones actualizadas y prácticas en reanimación y estabilización neonatal para los profesionales sanitarios que atienden al recién nacido."
   />
   <div class="container">
     {cursos.length > 0 ? (

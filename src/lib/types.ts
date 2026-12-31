@@ -21,16 +21,6 @@ export type BloqueFoto = {
 
 export type Bloque = BloqueTexto | BloqueFoto;
 
-export type Novedad = {
-  id: string;
-  etiqueta?: string;
-  titulo: string;
-  fecha: string;
-  resumen: string;
-  foto?: Foto;
-  enlace?: string;
-};
-
 export type Pagina = {
   id: string;
   slug: string;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Asociación Prenatal — estilos globales
+   Lpa-Neo — estilos globales
    ========================================================================== */
 
 :root {
@@ -332,6 +332,36 @@ html.menu-open {
   font-size: clamp(1.05rem, 2vw, 1.22rem);
 }
 
+.hero-body {
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.hero-body p {
+  margin: 0 0 1rem;
+}
+
+.hero-motto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 42rem;
+  margin: 2rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero-closing {
+  margin: 1.5rem 0 0;
+  color: var(--accent-dark);
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  font-weight: 700;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -408,7 +438,7 @@ html.menu-open {
   text-decoration: underline;
 }
 
-/* Tarjetas de noticias --------------------------------------------------- */
+/* Tarjetas --------------------------------------------------------------- */
 
 .cards {
   display: grid;

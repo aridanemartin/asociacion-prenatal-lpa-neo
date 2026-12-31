@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import NovedadCard from '../components/NovedadCard.astro';
 import CursoCard from '../components/CursoCard.astro';
-import { getNews, getPages, getCursos, getMiembros, iniciales, imageUrl } from '../lib/content';
+import { getPages, getCursos, getMiembros, iniciales, imageUrl } from '../lib/content';
 import { home } from '../data/site';
 
-const noticias = (await getNews()).slice(0, 6);
 const paginas = await getPages();
 const cursos = (await getCursos()).filter((curso) => curso.destacado !== false).slice(0, 3);
 const miembros = (await getMiembros()).slice(0, 4);
@@ -16,6 +14,13 @@ const miembros = (await getMiembros()).slice(0, 4);
       <p class="kicker">{home.kicker}</p>
       <h1>{home.title}</h1>
       <p class="lead">{home.intro}</p>
+      <div class="hero-body">
+        {home.body.map((parrafo) => <p>{parrafo}</p>)}
+      </div>
+      <p class="hero-motto">
+        {home.motto.map((frase) => <span>{frase}</span>)}
+      </p>
+      <p class="hero-closing">{home.closing}</p>
       <p class="hero-actions">
         <a class="btn" href="/cursos">Ver cursos y formaciones</a>
         <a class="btn btn-ghost" href="/contacto">Escríbenos</a>
@@ -37,19 +42,6 @@ const miembros = (await getMiembros()).slice(0, 4);
     </section>
   )}
 
-  {noticias.length > 0 && (
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Últimas noticias</h2>
-          <a class="link-more" href="/noticias">Todas las noticias</a>
-        </div>
-        <div class="cards">
-          {noticias.map((novedad) => <NovedadCard novedad={novedad} />)}
-        </div>
-      </div>
-    </section>
-  )}
 
   {paginas.length > 0 && (
     <section class="section">

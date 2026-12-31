@@ -73,7 +73,7 @@ export const miembro = defineType({
       title: 'Correo de contacto (opcional)',
       type: 'string',
       description:
-        'Solo si quiere que las familias puedan escribirle directamente. Se publica en la web.',
+        'Solo si quiere que otros profesionales puedan escribirle directamente. Se publica en la web.',
       validation: (r) => r.email().error('Escriba un correo electrónico válido.'),
     }),
     defineField({

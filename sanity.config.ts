@@ -7,7 +7,7 @@ import {projectId, dataset} from './sanity/env'
 
 export default defineConfig({
   name: 'default',
-  title: 'Panel de la Asociación Prenatal',
+  title: 'Panel de Lpa-Neo',
   projectId,
   dataset,
   plugins: [structureTool({structure}), esESLocale()],

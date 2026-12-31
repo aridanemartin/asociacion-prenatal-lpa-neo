@@ -17,7 +17,6 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
 const [paginas, contacto] = await Promise.all([getPages(), getContact()]);
 const nav = [
   { href: '/', label: 'Inicio' },
-  { href: '/noticias', label: 'Noticias' },
   { href: '/cursos', label: 'Cursos' },
   { href: '/miembros', label: 'Miembros' },
   ...paginas.map((p) => ({ href: `/${p.slug}`, label: p.titulo })),

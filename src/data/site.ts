@@ -1,9 +1,9 @@
 export const site = {
-  name: 'Asociación Prenatal',
-  tagline: 'Acompañamiento en el embarazo, el parto y la crianza',
+  name: 'Lpa-Neo',
+  tagline: 'Sociedad de Reanimación Neonatal de Las Palmas',
   description:
-    'Asociación prenatal: talleres, acompañamiento y actividades para familias durante el embarazo, el parto y los primeros años de crianza.',
-  // Buzón que recibe los mensajes de las familias (se muestra en /contacto).
+    'Lpa-Neo, Sociedad de Reanimación Neonatal de Las Palmas: formación continuada, investigación e intercambio de experiencias entre profesionales sanitarios para mejorar la atención al recién nacido.',
+  // Buzón que recibe los mensajes de contacto (se muestra en /contacto).
   email: 'gruporcpneonatallaspalmas@gmail.com',
 };
 
@@ -12,8 +12,20 @@ export const developer = { name: 'Aridane Martín', url: 'https://www.aridanemar
 export type NavItem = { href: string; label: string; short: string };
 
 export const home = {
-  kicker: 'Embarazo · Parto · Crianza',
-  title: 'Un lugar donde acompañar la llegada de tu bebé',
+  kicker: 'Sociedad de Reanimación Neonatal de Las Palmas',
+  title: 'Bienvenidos a Lpa-Neo',
   intro:
-    'Somos una asociación de familias y profesionales que acompaña el embarazo, el parto y la crianza con información rigurosa, talleres y una red de apoyo cerca de ti.',
+    'Es un placer daros la bienvenida a la web de Lpa-Neo, un espacio creado con ilusión y compromiso para reunir a los profesionales sanitarios interesados en la reanimación y estabilización del recién nacido.',
+  body: [
+    'Nacemos con el propósito de promover la formación continuada, impulsar el conocimiento científico, fomentar la investigación y facilitar el intercambio de experiencias entre profesionales, con un objetivo común: mejorar la atención al recién nacido desde sus primeros instantes de vida.',
+    'Creemos firmemente que la formación, el trabajo en equipo y la actualización permanente son fundamentales para afrontar con seguridad y excelencia uno de los momentos más importantes y delicados de la atención sanitaria: el nacimiento.',
+    'Queremos que Lpa-Neo sea un punto de encuentro, colaboración y crecimiento, abierto a todos aquellos profesionales que comparten nuestra pasión por la neonatología y nuestro compromiso con los pacientes más pequeños y sus familias.',
+    'Os invitamos a formar parte de este proyecto, a participar, aprender y compartir con nosotros.',
+  ],
+  motto: [
+    'Porque cada nacimiento importa.',
+    'Porque cada segundo cuenta.',
+    'Porque cada vida merece la mejor oportunidad.',
+  ],
+  closing: '¡Bienvenidos a Lpa-Neo!',
 };

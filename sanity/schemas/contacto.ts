@@ -10,7 +10,7 @@ export const contacto = defineType({
       name: 'email',
       title: 'Correo electrónico',
       type: 'string',
-      description: 'El correo al que quieren que les escriban las familias. Por ejemplo: gruporcpneonatallaspalmas@gmail.com',
+      description: 'El correo al que quieren recibir los mensajes de la web. Por ejemplo: gruporcpneonatallaspalmas@gmail.com',
       validation: (r) => r.required().email().error('Escriba un correo electrónico válido.'),
     }),
     defineField({

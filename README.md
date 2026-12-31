@@ -1,6 +1,6 @@
-# Asociación Prenatal
+# Lpa-Neo
 
-Web de la **Asociación Prenatal**: acompañamiento en el embarazo, el parto y la crianza.
+Web de **Lpa-Neo**, Sociedad de Reanimación Neonatal de Las Palmas.
 
 Construida con [Astro](https://astro.build) y **Sanity Studio** incrustado en `/admin`, para que la
 asociación pueda editar todo el contenido (noticias, páginas, fotos y datos de contacto) sin tocar código.
@@ -50,14 +50,13 @@ prefijo `PUBLIC_`.
 Con el servidor levantado, abre `/admin` e inicia sesión con la cuenta de Sanity. El menú del panel
 sigue el orden de la web:
 
-1. **Noticias, eventos y convocatorias** — novedades que aparecen en portada y en `/noticias`.
-2. **Cursos y formaciones** — cada curso genera su página en `/cursos/<direccion>` y aparece en
+1. **Cursos y formaciones** — cada curso genera su página en `/cursos/<direccion>` y aparece en
    `/cursos` y (si está marcado como destacado) en la portada.
-3. **Páginas de la web** — páginas sueltas («Quiénes somos», «Actividades»…) con su texto y galería.
-4. **Miembros de la asociación** — para **añadir** una persona cree una ficha nueva; para
+2. **Páginas de la web** — páginas sueltas («Quiénes somos», «Actividades»…) con su texto y galería.
+3. **Miembros de la asociación** — para **añadir** una persona cree una ficha nueva; para
    **quitar** a alguien, abra su ficha y bórrela. Los miembros aparecen en `/miembros` y los
    primeros también en la portada.
-5. **Datos de contacto y redes** — ficha única con correo, teléfono, sede, horario y redes.
+4. **Datos de contacto y redes** — ficha única con correo, teléfono, sede, horario y redes.
 
 Las páginas con `slug` generan su propia ruta (`/quienes-somos`, `/actividades`…) y aparecen
 automáticamente en el menú, ordenadas por el campo **Orden en el menú**.
@@ -91,10 +90,10 @@ galería. La web las sirve desde el CDN de Sanity (`cdn.sanity.io`).
 
 ```
 sanity/                  Configuración del Studio y esquemas de contenido
-  schemas/               novedad, curso, miembro, pagina, contacto y el objeto foto
+  schemas/               curso, miembro, pagina, contacto y el objeto foto
   structure.ts           Menú del panel
 src/
-  components/            PageHead, NovedadCard, CursoCard, CuerpoRico, Gallery
+  components/            PageHead, CursoCard, CuerpoRico, Gallery
   data/site.ts           Nombre, textos de portada y datos del desarrollador
   data/cursos-ejemplo.ts Curso de muestra (RCP neonatal) hasta publicar cursos reales
   layouts/Base.astro     Cabecera, menú, pie y metadatos
