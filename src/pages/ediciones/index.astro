@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getEdiciones, imageUrl } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+const ediciones = (await getEdiciones()).filter((edicion) => edicion.fotos.length > 0);
+---
+<Base title="Ediciones pasadas" description="Galerías de las ediciones pasadas de los cursos y formaciones de Lpa-Neo.">
+  <PageHead title="Ediciones pasadas" intro="Un repaso en imágenes a los cursos que ya hemos celebrado." />
+  <div class="container edition-index">
+    {ediciones.length > 0 ? (
+      <ul class="edition-tiles edition-tiles-grid">
+        {ediciones.map((edicion) => {
+          const total = edicion.fotos.length;
+          const meta = [formatDate(edicion.fecha), edicion.lugar, `${total} ${total === 1 ? 'foto' : 'fotos'}`]
+            .filter(Boolean)
+            .join(' · ');
+          return (
+            <li>
+              <a class="edition-tile" href={`/ediciones/${edicion.slug}`}>
+                <img src={imageUrl(edicion.fotos[0], 700)} alt="" loading="lazy" width="700" height="394" />
+                <span class="edition-tile-info">
+                  <strong>{edicion.titulo}</strong>
+                  <span>{meta}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <p class="empty">Todavía no hay ediciones pasadas publicadas. Vuelve pronto.</p>
+    )}
+  </div>
+</Base>

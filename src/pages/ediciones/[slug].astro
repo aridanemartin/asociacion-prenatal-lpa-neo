@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProximoCurso from '../../components/ProximoCurso.astro';
+import { getCursos, cursosActivos, getContact, getEdiciones } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+import type { Edicion } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const ediciones = await getEdiciones();
+  return ediciones.map((edicion) => ({ params: { slug: edicion.slug }, props: { edicion } }));
+}
+
+// Galería de una edición ya celebrada.
+const { edicion } = Astro.props as { edicion: Edicion };
+const datos = [formatDate(edicion.fecha), edicion.lugar].filter(Boolean).join(' · ');
+const descripcion = edicion.resumen ?? `Fotos de la ${edicion.titulo.toLowerCase()}${edicion.curso ? ` del ${edicion.curso.titulo}` : ''}.`;
+// Debajo de la galería se ofrece el curso activo, si lo hay, para inscribirse.
+const cursos = cursosActivos(await getCursos());
+const contacto = cursos.length > 0 ? await getContact() : null;
+---
+<Base title={edicion.titulo} description={descripcion}>
+  <PageHead title={edicion.titulo} intro={datos} />
+  <div class="container edition-page">
+    <a class="back-link" href="/#ediciones">Ediciones pasadas</a>
+    {edicion.resumen && <p class="edition-summary">{edicion.resumen}</p>}
+    {edicion.curso && (
+      <p class="edition-course">
+        Curso: <a href={`/cursos/${edicion.curso.slug}`}>{edicion.curso.titulo}</a>
+      </p>
+    )}
+    {edicion.fotos.length > 0 ? (
+      <Gallery fotos={edicion.fotos} />
+    ) : (
+      <p class="empty">Todavía no hay fotos de esta edición.</p>
+    )}
+    {cursos.length > 0 && (
+      <section class="edition-next" aria-labelledby="proximo-curso">
+        <h2 id="proximo-curso">Próximo curso</h2>
+        {cursos.map((curso) => <ProximoCurso curso={curso} contacto={contacto} />)}
+      </section>
+    )}
+  </div>
+</Base>

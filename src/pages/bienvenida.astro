@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { home } from '../data/site';
+
+// Carta de bienvenida completa. En la portada solo se muestra la entradilla.
+---
+<Base title={home.title} description={home.intro}>
+  <PageHead title={home.title} intro={home.kicker} />
+  <div class="container">
+    <article class="prose welcome-letter">
+      <figure class="hero-photo">
+        <img src={home.foto.src} alt={home.foto.alt} width={home.foto.width} height={home.foto.height} />
+      </figure>
+      <p class="lead">{home.intro}</p>
+      {home.body.map((parrafo) => <p>{parrafo}</p>)}
+      <p class="hero-motto">
+        {home.motto.map((frase) => <span>{frase}</span>)}
+      </p>
+      <p class="hero-closing">{home.closing}</p>
+      <p class="hero-actions">
+        <a class="btn" href="/">Ver la próxima edición del curso</a>
+        <a class="btn btn-ghost" href="/contacto">Escríbenos</a>
+      </p>
+    </article>
+  </div>
+</Base>

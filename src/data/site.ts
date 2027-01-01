@@ -28,4 +28,23 @@ export const home = {
     'Porque cada vida merece la mejor oportunidad.',
   ],
   closing: '¡Bienvenidos a Lpa-Neo!',
+  // PROVISIONAL: foto de grupo generada por IA. Sustitúyala por la foto real del
+  // equipo con el mismo nombre en /public/img (o cambie aquí la ruta y la descripción).
+  foto: {
+    src: '/img/equipo.webp',
+    alt: 'El equipo de Lpa-Neo en una sala de reanimación neonatal del hospital.',
+    width: 1536,
+    height: 1024,
+  },
+};
+
+// Bloque «Quiénes somos» de la portada. Las dos primeras cifras se cuentan
+// solas a partir de Sanity (miembros y ediciones anteriores con fotos); la
+// tercera es fija.
+export const equipo = {
+  kicker: 'Quiénes somos',
+  title: 'Un equipo que vive la sala de partos',
+  intro:
+    'Pediatras y neonatólogos que trabajamos cada día junto al recién nacido y compartimos lo que aprendemos en cada curso.',
+  cifraFija: { valor: '1', texto: 'objetivo: el recién nacido' },
 };

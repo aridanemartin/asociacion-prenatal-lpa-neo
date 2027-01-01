@@ -2,9 +2,9 @@ import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import { projectId, dataset } from '../../sanity/env';
 import { cursosEjemplo } from '../data/cursos-ejemplo';
-import type { Contacto, Curso, Foto, Miembro, Pagina } from './types';
+import type { Contacto, Curso, Edicion, Foto, Miembro, Pagina } from './types';
 
-export type { Bloque, BloqueFoto, BloqueTexto, Contacto, Curso, Foto, Miembro, Pagina } from './types';
+export type { Bloque, BloqueFoto, BloqueTexto, Contacto, Curso, Edicion, Foto, Miembro, Pagina } from './types';
 
 // Todo el contenido se lee del panel de Sanity (en /admin) al compilar la web.
 const client = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
@@ -102,6 +102,12 @@ export async function getCursos(): Promise<Curso[]> {
   return cursos.map(normalizarCurso);
 }
 
+/**
+ * Cursos activos: los marcados en el panel como «Mostrar en la portada».
+ * Se enseñan en la portada y al final de la galería de cada edición pasada.
+ */
+export const cursosActivos = (cursos: Curso[]) => cursos.filter((curso) => curso.destacado !== false);
+
 export async function getCurso(slug: string): Promise<Curso | null> {
   const curso = await fetchSanity<CursoSanity | null>(
     `el curso «${slug}»`,
@@ -111,6 +117,29 @@ export async function getCurso(slug: string): Promise<Curso | null> {
 
   if (curso) return normalizarCurso(curso);
   return cursosEjemplo.find((item) => item.slug === slug) ?? null;
+}
+
+/** Ediciones ya celebradas, de la más reciente a la más antigua. */
+export async function getEdiciones(): Promise<Edicion[]> {
+  const ediciones = await fetchSanity<(Omit<Edicion, 'curso' | 'lugar' | 'resumen'> & {
+    curso: Edicion['curso'] | null;
+    lugar: string | null;
+    resumen: string | null;
+  })[]>(
+    'las ediciones anteriores',
+    `*[_type == "edicion" && defined(slug.current)] | order(fecha desc) {
+      "id": _id, "slug": slug.current, titulo, fecha, lugar, resumen,
+      "curso": curso->{ titulo, "slug": slug.current },
+      "fotos": coalesce(${PHOTOS}, [])
+    }`,
+  );
+
+  return ediciones.map((edicion) => ({
+    ...edicion,
+    curso: edicion.curso ?? undefined,
+    lugar: edicion.lugar ?? undefined,
+    resumen: edicion.resumen ?? undefined,
+  }));
 }
 
 const MIEMBRO = `{

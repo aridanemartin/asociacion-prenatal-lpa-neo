@@ -1,0 +1,46 @@
+---
+import { imageUrl, splitLines } from '../lib/content';
+import { site } from '../data/site';
+import type { Contacto, Curso } from '../lib/types';
+
+// Curso activo (marcado como «Mostrar en la portada» en el panel): la tira que
+// se ve en la portada y también debajo de la galería de cada edición pasada.
+const { curso, contacto } = Astro.props as { curso: Curso; contacto?: Contacto | null };
+
+const fecha = splitLines(curso.fechas)[0];
+const foto = curso.foto ?? curso.fotos[0];
+const inscripcion = curso.enlaceInscripcion ?? `mailto:${curso.emailInscripcion ?? contacto?.email ?? site.email}`;
+const datos = [
+  ['Modalidad', curso.modalidad],
+  ['Duración', curso.duracion],
+  ['Plazas', curso.plazas ? `${curso.plazas} por edición` : undefined],
+  ['Precio', curso.precio],
+  ['Acreditación', curso.acreditacion ? 'Incluida' : undefined],
+].filter((dato): dato is [string, string] => Boolean(dato[1])).slice(0, 4);
+---
+<article class="hub-course">
+  {foto && (
+    <div class="hub-course-media">
+      <img src={imageUrl(foto, 700)} alt={foto.alt} width="700" height="394" />
+    </div>
+  )}
+  <div class="hub-course-body">
+    <span class="pill pill-warm">{fecha ?? 'Próxima edición'}</span>
+    <h3>{curso.titulo}</h3>
+    <p>{curso.resumen}</p>
+    {datos.length > 0 && (
+      <ul class="hub-chips">
+        {datos.map(([etiqueta, valor]) => (
+          <li>
+            <span class="sr-only">{etiqueta}: </span>
+            {etiqueta === 'Acreditación' ? 'Con acreditación' : valor}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <p class="hub-course-actions">
+    <a class="btn" href={inscripcion}>Inscribirme</a>
+    <a class="btn btn-ghost" href={`/cursos/${curso.slug}`}>Ver el programa</a>
+  </p>
+</article>

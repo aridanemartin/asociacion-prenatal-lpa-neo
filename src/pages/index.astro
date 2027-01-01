@@ -1,47 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
-import CursoCard from '../components/CursoCard.astro';
-import { getPages, getCursos, getMiembros, iniciales, imageUrl } from '../lib/content';
-import { home } from '../data/site';
+import ProximoCurso from '../components/ProximoCurso.astro';
+import { getPages, getCursos, cursosActivos, getEdiciones, getMiembros, getContact, iniciales, imageUrl } from '../lib/content';
+import { formatDate } from '../lib/format';
+import { home, equipo } from '../data/site';
 
 const paginas = await getPages();
-const cursos = (await getCursos()).filter((curso) => curso.destacado !== false).slice(0, 3);
-const miembros = (await getMiembros()).slice(0, 4);
+const todosLosCursos = await getCursos();
+// Por ahora se ofrece un único curso, pero si se marcan varios como activos
+// aparecen uno debajo de otro en la pestaña «Próxima edición».
+const cursos = cursosActivos(todosLosCursos);
+const ediciones = (await getEdiciones()).filter((edicion) => edicion.fotos.length > 0);
+// En la portada se muestran solo las tres más recientes; todas están en /ediciones.
+const edicionesPortada = ediciones.slice(0, 3);
+const contacto = await getContact();
+const todosLosMiembros = await getMiembros();
+const miembros = todosLosMiembros.slice(0, 6);
+const cifras = [
+  { valor: String(todosLosMiembros.length), texto: todosLosMiembros.length === 1 ? 'especialista en neonatología' : 'especialistas en neonatología' },
+  // Ediciones anteriores publicadas con al menos una foto; sin ninguna, la cifra no se muestra.
+  ...(ediciones.length > 0
+    ? [{ valor: String(ediciones.length), texto: ediciones.length === 1 ? 'edición celebrada' : 'ediciones celebradas' }]
+    : []),
+  equipo.cifraFija,
+];
 ---
 <Base>
-  <section class="hero">
-    <div class="container hero-inner">
-      <p class="kicker">{home.kicker}</p>
-      <h1>{home.title}</h1>
-      <p class="lead">{home.intro}</p>
-      <div class="hero-body">
-        {home.body.map((parrafo) => <p>{parrafo}</p>)}
+  <section class="hero hero-split">
+    <div class="container hero-split-grid">
+      <div>
+        <p class="kicker">{home.kicker}</p>
+        <h1>{home.title}</h1>
+        <p class="lead">{home.intro}</p>
+        <p class="hero-actions">
+          {cursos.length > 0 && <a class="btn" href="#proxima">Ver el próximo curso</a>}
+          <a class="link-more" href="/bienvenida">Leer la carta de bienvenida</a>
+        </p>
       </div>
-      <p class="hero-motto">
-        {home.motto.map((frase) => <span>{frase}</span>)}
-      </p>
-      <p class="hero-closing">{home.closing}</p>
-      <p class="hero-actions">
-        <a class="btn" href="/cursos">Ver cursos y formaciones</a>
-        <a class="btn btn-ghost" href="/contacto">Escríbenos</a>
-      </p>
+      <figure class="hero-split-photo">
+        <img src={home.foto.src} alt={home.foto.alt} width={home.foto.width} height={home.foto.height} fetchpriority="high" />
+      </figure>
     </div>
   </section>
 
   {cursos.length > 0 && (
-    <section class="section">
+    <section class="course-hub" aria-label="Cursos">
       <div class="container">
-        <div class="section-head">
-          <h2>Cursos y formaciones</h2>
-          <a class="link-more" href="/cursos">Ver todos los cursos</a>
-        </div>
-        <div class="cards">
-          {cursos.map((curso) => <CursoCard curso={curso} />)}
+        <div class="hub-panel" id="proxima">
+          <h2 class="sr-only">Próxima edición</h2>
+          {cursos.map((curso) => <ProximoCurso curso={curso} contacto={contacto} />)}
         </div>
       </div>
     </section>
   )}
-
 
   {paginas.length > 0 && (
     <section class="section">
@@ -62,28 +73,76 @@ const miembros = (await getMiembros()).slice(0, 4);
     </section>
   )}
 
-  {miembros.length > 0 && (
-    <section class="section section-alt">
+  {edicionesPortada.length > 0 && (
+    <section class="section section-alt editions-section" id="ediciones" aria-labelledby="ediciones-titulo">
       <div class="container">
         <div class="section-head">
-          <h2>Quienes somos</h2>
-          <a class="link-more" href="/miembros">Conocer a los miembros</a>
+          <div>
+            <p class="kicker">Ediciones pasadas</p>
+            <h2 id="ediciones-titulo">Galerías de las ediciones pasadas</h2>
+          </div>
+          <p class="editions-intro">Un repaso en imágenes a los cursos que ya hemos celebrado.</p>
         </div>
-        <ul class="member-mini-grid">
+        <ul class="edition-tiles">
+          {edicionesPortada.map((edicion) => {
+            const total = edicion.fotos.length;
+            const meta = [formatDate(edicion.fecha), `${total} ${total === 1 ? 'foto' : 'fotos'}`].filter(Boolean).join(' · ');
+            return (
+              <li>
+                <a class="edition-tile" href={`/ediciones/${edicion.slug}`}>
+                  <img src={imageUrl(edicion.fotos[0], 700)} alt="" loading="lazy" width="700" height="394" />
+                  <span class="edition-tile-info">
+                    <strong>{edicion.titulo}</strong>
+                    <span>{meta}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="editions-cta">
+          <a class="btn" href="/ediciones">Ver todas las galerías</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {miembros.length > 0 && (
+    <section class="team-band" aria-labelledby="equipo-titulo">
+      <div class="container">
+        <div class="team-top">
+          <div>
+            <p class="kicker">{equipo.kicker}</p>
+            <h2 id="equipo-titulo">{equipo.title}</h2>
+            <p class="team-intro">{equipo.intro}</p>
+          </div>
+          <ul class="team-stats">
+            {cifras.map((cifra) => (
+              <li>
+                <span class="team-stat-value">{cifra.valor}</span>
+                <span class="team-stat-text">{cifra.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul class="team-grid">
           {miembros.map((miembro) => (
-            <li class="member-mini">
+            <li>
               <a href={`/miembros/${miembro.slug}`}>
                 {miembro.foto ? (
-                  <img src={imageUrl(miembro.foto, 200)} alt="" loading="lazy" width="200" height="200" />
+                  <img src={imageUrl(miembro.foto, 320)} alt="" loading="lazy" width="160" height="160" />
                 ) : (
-                  <span class="member-initials" aria-hidden="true">{iniciales(miembro.nombre)}</span>
+                  <span class="team-initials" aria-hidden="true">{iniciales(miembro.nombre)}</span>
                 )}
-                <span class="member-mini-name">{miembro.nombre}</span>
-                {miembro.cargo && <span class="member-mini-role">{miembro.cargo}</span>}
+                <span class="team-name">{miembro.nombre}</span>
+                {miembro.cargo && <span class="team-role">{miembro.cargo}</span>}
               </a>
             </li>
           ))}
         </ul>
+        <p class="team-cta">
+          <a class="btn btn-light" href="/miembros">Conocer al equipo</a>
+        </p>
       </div>
     </section>
   )}

@@ -55,6 +55,19 @@ export type Curso = {
   orden?: number;
 };
 
+export type Edicion = {
+  id: string;
+  /** Dirección de su galería: /ediciones/<slug>. */
+  slug: string;
+  titulo: string;
+  /** Fecha ISO (2026-11-14). */
+  fecha: string;
+  lugar?: string;
+  resumen?: string;
+  curso?: { titulo: string; slug: string };
+  fotos: Foto[];
+};
+
 export type Miembro = {
   id: string;
   nombre: string;
